@@ -31,15 +31,15 @@ class ReminderApp:
         menu = QMenu()
 
         # Tạo QAction tường minh
-        self.action_30 = QAction("Nhắc nghỉ mỗi 30 phút")
-        self.action_30.setCheckable(True)
-        self.action_30.triggered.connect(lambda: self.set_interval(30))
-        menu.addAction(self.action_30)
-
         self.action_60 = QAction("Nhắc nghỉ mỗi 60 phút")
         self.action_60.setCheckable(True)
         self.action_60.triggered.connect(lambda: self.set_interval(60))
         menu.addAction(self.action_60)
+
+        self.action_90 = QAction("Nhắc nghỉ mỗi 90 phút")
+        self.action_90.setCheckable(True)
+        self.action_90.triggered.connect(lambda: self.set_interval(90))
+        menu.addAction(self.action_90)
 
         menu.addSeparator()
 
@@ -62,13 +62,13 @@ class ReminderApp:
         # Timer
         self.timer = QTimer()
         self.timer.timeout.connect(self.show_reminder)
-        self.set_interval(30)
+        self.set_interval(60)
         # dòng test tạm thời
         # self.show_reminder()
 
     def set_interval(self, minutes: int):
-        self.action_30.setChecked(minutes == 30)
         self.action_60.setChecked(minutes == 60)
+        self.action_90.setChecked(minutes == 90)
         self.timer.stop()
         self.timer.start(minutes * 60 * 1000)
 
