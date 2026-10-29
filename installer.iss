@@ -2,7 +2,7 @@
 ; Yêu cầu: Inno Setup 7.x
 
 #define MyAppName "DeskPet Reminder"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "1.0.1"
 #define MyAppPublisher "William Li"
 #define MyAppExeName "DeskPetReminder.exe"
 
@@ -23,7 +23,7 @@ WizardStyle=modern
 SetupArchitecture=x64
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
-PrivilegesRequired=admin
+PrivilegesRequired=lowest
 UninstallDisplayIcon={app}\{#MyAppExeName}
 
 [Languages]

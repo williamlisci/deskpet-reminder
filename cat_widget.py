@@ -80,6 +80,7 @@ class CatWidget(QWidget):
         self.state = STATE_SIT
         self.direction = QPoint(0, 0)
         self.facing_right = True
+        self.speed_multiplier = 1.0
         self.state_timer_counter = 0
         self.next_state_change = random.randint(60, 150)
 
@@ -94,6 +95,18 @@ class CatWidget(QWidget):
         self.timer = QTimer()
         self.timer.timeout.connect(self.update_cat)
         self.timer.start(TICK_MS)
+
+    def set_speed_multiplier(self, multiplier: float):
+        if multiplier == self.speed_multiplier:
+            return
+
+        if self.state in (STATE_WALK, STATE_JUMP):
+            ratio = multiplier / self.speed_multiplier
+            self.direction = QPoint(
+                round(self.direction.x() * ratio),
+                round(self.direction.y() * ratio),
+            )
+        self.speed_multiplier = multiplier
 
     def _apply_sprite(self):
         if self.state == STATE_FLEE:
@@ -117,8 +130,8 @@ class CatWidget(QWidget):
             self.state = STATE_FLEE
             if distance > 0:
                 self.direction = QPoint(
-                    int(FLEE_SPEED * dx / distance),
-                    int(FLEE_SPEED * dy / distance)
+                    int(FLEE_SPEED * self.speed_multiplier * dx / distance),
+                    int(FLEE_SPEED * self.speed_multiplier * dy / distance)
                 )
             self.state_timer_counter = 0
             self.next_state_change = random.randint(40, 80)
@@ -159,7 +172,7 @@ class CatWidget(QWidget):
             self.state_before_jump = STATE_WALK
             self.state = STATE_JUMP
             facing = 1 if self.facing_right else -1
-            self.direction = QPoint(facing * WALK_SPEED, 0)
+            self.direction = QPoint(round(facing * WALK_SPEED * self.speed_multiplier), 0)
             return
 
         self.state = choice
@@ -168,8 +181,8 @@ class CatWidget(QWidget):
             angle = random.choice([0.0, math.pi])  # trái hoặc phải
             angle += random.uniform(-0.3, 0.3)      # thêm chút lệch nhẹ tự nhiên
             self.direction = QPoint(
-                int(WALK_SPEED * math.cos(angle)),
-                int(WALK_SPEED * math.sin(angle) * 0.3)  # giảm hẳn thành phần dọc
+                round(WALK_SPEED * self.speed_multiplier * math.cos(angle)),
+                round(WALK_SPEED * self.speed_multiplier * math.sin(angle) * 0.3)  # giảm hẳn thành phần dọc
             )
         else:
             self.direction = QPoint(0, 0)

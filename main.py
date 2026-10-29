@@ -1,10 +1,6 @@
 import sys
-from PyQt6.QtWidgets import (
-    QApplication, QSystemTrayIcon, QMenu, QMessageBox
-)
-from PyQt6.QtGui import QIcon, QAction
-from PyQt6.QtCore import QTimer
-from quote_service import get_daily_quote
+from PyQt6.QtWidgets import QApplication, QSystemTrayIcon, QMenu
+from PyQt6.QtGui import QAction, QActionGroup, QIcon
 from cat_widget import CatWidget
 from autostart import is_autostart_enabled, enable_autostart, disable_autostart
 from resource_path import resource_path
@@ -27,27 +23,29 @@ class ReminderApp:
         self.cat = CatWidget()
         self.cat.show()
 
-        # 3. Tạo Menu
         menu = QMenu()
 
-        # Tạo QAction tường minh
-        self.action_60 = QAction("Nhắc nghỉ mỗi 60 phút")
-        self.action_60.setCheckable(True)
-        self.action_60.triggered.connect(lambda: self.set_interval(60))
-        menu.addAction(self.action_60)
+        speed_menu = menu.addMenu("Tốc độ di chuyển")
+        speed_actions = QActionGroup(speed_menu)
+        speed_options = (
+            ("Chậm", 0.5),
+            ("Bình thường", 1.0),
+            ("Nhanh", 1.5),
+        )
+        for label, multiplier in speed_options:
+            action = QAction(label, speed_menu)
+            action.setCheckable(True)
+            speed_actions.addAction(action)
+            speed_menu.addAction(action)
+            action.triggered.connect(
+                lambda checked=False, value=multiplier: self.cat.set_speed_multiplier(value)
+            )
+            action.setChecked(multiplier == 1.0)
 
-        self.action_90 = QAction("Nhắc nghỉ mỗi 90 phút")
-        self.action_90.setCheckable(True)
-        self.action_90.triggered.connect(lambda: self.set_interval(90))
-        menu.addAction(self.action_90)
-
-        menu.addSeparator()
-
-        # Action thoát
-        self.action_quit = QAction("Thoát")
+        self.action_quit = QAction("Thoát", menu)
         self.action_quit.triggered.connect(self.app.quit)
 
-        self.action_autostart = QAction("Khởi động cùng Windows")
+        self.action_autostart = QAction("Khởi động cùng Windows", menu)
         self.action_autostart.setCheckable(True)
         self.action_autostart.setChecked(is_autostart_enabled())
         self.action_autostart.triggered.connect(self.toggle_autostart)
@@ -59,45 +57,19 @@ class ReminderApp:
         self.tray.setContextMenu(menu)
         self.tray.show()
 
-        # Timer
-        self.timer = QTimer()
-        self.timer.timeout.connect(self.show_reminder)
-        self.set_interval(60)
-        # dòng test tạm thời
-        # self.show_reminder()
-
-    def set_interval(self, minutes: int):
-        self.action_60.setChecked(minutes == 60)
-        self.action_90.setChecked(minutes == 90)
-        self.timer.stop()
-        self.timer.start(minutes * 60 * 1000)
-
-        # Để tránh lỗi nếu icon chưa load được, showMessage vẫn hoạt động tốt
-        self.tray.showMessage(
-            APP_NAME,
-            f"Đã đặt nhắc nghỉ mỗi {minutes} phút.",
-            QSystemTrayIcon.MessageIcon.Information,
-            3000
-        )
-
-    def show_reminder(self):
-        quote = get_daily_quote()
-        message = f"Đã đến giờ nghỉ ngơi! Đứng dậy vươn vai nhé 🧘\n\n💬 {quote}"
-        QMessageBox.information(None, APP_NAME, message)
-
     def toggle_autostart(self):
-            if self.action_autostart.isChecked():
-                enable_autostart()
-                self.tray.showMessage(
-                    APP_NAME, "Đã bật khởi động cùng Windows.",
-                    QSystemTrayIcon.MessageIcon.Information, 2000
-                )
-            else:
-                disable_autostart()
-                self.tray.showMessage(
-                    APP_NAME, "Đã tắt khởi động cùng Windows.",
-                    QSystemTrayIcon.MessageIcon.Information, 2000
-                )
+        if self.action_autostart.isChecked():
+            enable_autostart()
+            self.tray.showMessage(
+                APP_NAME, "Đã bật khởi động cùng Windows.",
+                QSystemTrayIcon.MessageIcon.Information, 2000
+            )
+        else:
+            disable_autostart()
+            self.tray.showMessage(
+                APP_NAME, "Đã tắt khởi động cùng Windows.",
+                QSystemTrayIcon.MessageIcon.Information, 2000
+            )
 
     def run(self):
         sys.exit(self.app.exec())
