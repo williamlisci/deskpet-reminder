@@ -19,11 +19,24 @@ class ReminderApp:
         self.tray.setIcon(QIcon(resource_path("icon.ico")))
         self.tray.setToolTip(APP_NAME)
 
-        # Con mèo desktop pet
-        self.cat = CatWidget()
-        self.cat.show()
+        # Ba con mèo desktop pet; menu tray quyết định số con đang hiển thị
+        self.cats = [CatWidget() for _ in range(3)]
+        for cat in self.cats:
+            cat.show()
 
         menu = QMenu()
+
+        cat_count_menu = menu.addMenu("Số lượng mèo")
+        cat_count_actions = QActionGroup(cat_count_menu)
+        for count in (1, 2, 3):
+            action = QAction(f"{count} con", cat_count_menu)
+            action.setCheckable(True)
+            cat_count_actions.addAction(action)
+            cat_count_menu.addAction(action)
+            action.triggered.connect(
+                lambda checked=False, value=count: self.set_cat_count(value)
+            )
+            action.setChecked(count == 2)
 
         speed_menu = menu.addMenu("Tốc độ di chuyển")
         speed_actions = QActionGroup(speed_menu)
@@ -38,7 +51,9 @@ class ReminderApp:
             speed_actions.addAction(action)
             speed_menu.addAction(action)
             action.triggered.connect(
-                lambda checked=False, value=multiplier: self.cat.set_speed_multiplier(value)
+                lambda checked=False, value=multiplier: [
+                    cat.set_speed_multiplier(value) for cat in self.cats
+                ]
             )
             action.setChecked(multiplier == 1.0)
 
@@ -56,6 +71,12 @@ class ReminderApp:
 
         self.tray.setContextMenu(menu)
         self.tray.show()
+
+        self.set_cat_count(2)
+
+    def set_cat_count(self, count):
+        for index, cat in enumerate(self.cats):
+            cat.setVisible(index < count)
 
     def toggle_autostart(self):
         if self.action_autostart.isChecked():

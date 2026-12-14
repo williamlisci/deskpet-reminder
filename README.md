@@ -1,10 +1,11 @@
 # DeskPet Reminder 🐈
 
-Ứng dụng desktop pet với một chú mèo đen chạy trên màn hình và điều khiển qua system tray.
+Ứng dụng desktop pet với tối đa ba chú mèo đen chạy trên màn hình và điều khiển qua system tray.
 
 ## Tính năng
-- Mèo desktop pet: tự đi lại ngẫu nhiên (ngồi/đi bộ/nhảy), chạy trốn khi chuột lại gần
-- Điều chỉnh tốc độ di chuyển của mèo qua system tray
+- Chọn hiển thị 1, 2 hoặc 3 mèo desktop pet qua system tray
+- Mỗi mèo tự đi lại ngẫu nhiên (ngồi/đi bộ/nhảy), chạy trốn khi chuột lại gần
+- Điều chỉnh tốc độ di chuyển của tất cả mèo qua system tray
 - Tự khởi động cùng Windows (tuỳ chọn)
 - Thoát ứng dụng qua system tray; chạy nền và không chiếm taskbar
 

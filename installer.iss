@@ -2,7 +2,7 @@
 ; Yêu cầu: Inno Setup 7.x
 
 #define MyAppName "DeskPet Reminder"
-#define MyAppVersion "1.0.1"
+#define MyAppVersion "1.0.2"
 #define MyAppPublisher "William Li"
 #define MyAppExeName "DeskPetReminder.exe"
 
