@@ -1,4 +1,4 @@
-# DeskPet Reminder 🐈
+# deskpet 🐈
 
 Ứng dụng desktop pet với tối đa ba chú mèo đen chạy trên màn hình và điều khiển qua system tray.
 
@@ -10,7 +10,7 @@
 - Thoát ứng dụng qua system tray; chạy nền và không chiếm taskbar
 
 ## Cài đặt (người dùng cuối)
-Tải file cài đặt mới nhất tại mục [Releases](../../releases), chạy `DeskPetReminder_Setup.exe` và làm theo hướng dẫn. Ứng dụng cài đặt theo tài khoản người dùng, không yêu cầu quyền admin.
+Tải file cài đặt mới nhất tại mục [Releases](../../releases), chạy `DeskPet_Setup.exe` và làm theo hướng dẫn. Ứng dụng cài đặt theo tài khoản người dùng, không yêu cầu quyền admin.
 
 ## Chạy từ source (dành cho dev)
 ```powershell
@@ -32,7 +32,7 @@ pip freeze > requirements.txt
 
 ## Build .exe
 ```powershell
-pyinstaller --name "DeskPetReminder" --onefile --noconsole --icon=icon.ico --add-data "icon.ico;." --add-data "assets;assets" main.py
+.\build.ps1
 ```
 
 ## Build installer (Inno Setup 7)

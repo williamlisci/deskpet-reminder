@@ -2,7 +2,8 @@ import sys
 import os
 import winreg
 
-APP_NAME = "DeskPetReminder"
+APP_NAME = "deskpet"
+LEGACY_APP_NAME = "DeskPetReminder"
 RUN_KEY_PATH = r"Software\Microsoft\Windows\CurrentVersion\Run"
 
 
@@ -41,6 +42,10 @@ def enable_autostart():
     exe_path = _get_exe_path()
     key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY_PATH, 0, winreg.KEY_SET_VALUE)
     winreg.SetValueEx(key, APP_NAME, 0, winreg.REG_SZ, exe_path)
+    try:
+        winreg.DeleteValue(key, LEGACY_APP_NAME)
+    except FileNotFoundError:
+        pass
     winreg.CloseKey(key)
 
 

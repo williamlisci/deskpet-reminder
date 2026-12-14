@@ -1,21 +1,21 @@
-; Script cài đặt cho DeskPet Reminder
+; Script cài đặt cho deskpet
 ; Yêu cầu: Inno Setup 7.x
 
-#define MyAppName "DeskPet Reminder"
+#define MyAppName "deskpet"
 #define MyAppVersion "1.0.2"
 #define MyAppPublisher "William Li"
-#define MyAppExeName "DeskPetReminder.exe"
+#define MyAppExeName "deskpet.exe"
 
 [Setup]
-AppId={{A1B2C3D4-E5F6-4789-9ABC-DEF012345678}}
+AppId={{B7E0A2D1-8C44-4F3A-A912-2D4C8E7F6105}}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
-DefaultDirName={autopf}\{#MyAppName}
+DefaultDirName={localappdata}\Programs\{#MyAppName}
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
 OutputDir=installer_output
-OutputBaseFilename=DeskPetReminder_Setup
+OutputBaseFilename=DeskPet_Setup
 SetupIconFile=icon.ico
 Compression=lzma
 SolidCompression=yes
@@ -24,6 +24,8 @@ SetupArchitecture=x64
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 PrivilegesRequired=lowest
+CloseApplications=yes
+RestartApplications=yes
 UninstallDisplayIcon={app}\{#MyAppExeName}
 
 [Languages]
@@ -43,7 +45,7 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 
 [Registry]
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; \
-    ValueType: string; ValueName: "DeskPetReminder"; \
+    ValueType: string;     ValueName: "deskpet"; \
     ValueData: """{app}\{#MyAppExeName}"""; \
     Tasks: autostart; Flags: uninsdeletevalue
 
@@ -51,4 +53,4 @@ Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; \
 Filename: "{app}\{#MyAppExeName}"; Description: "Chạy {#MyAppName} ngay bây giờ"; Flags: nowait postinstall skipifsilent
 
 [UninstallDelete]
-Type: filesandordirs; Name: "{userappdata}\DeskPetReminder"
+Type: filesandordirs; Name: "{localappdata}\Programs\deskpet"
